@@ -8,7 +8,7 @@ Inhalt
 
 - Regeln und Sicherheit, Betriebsanweisung (Aushang am Drucker)
 - 3D-Modell vorbereiten: Dateiformate, Bauraum, Druckbarkeit (Überhänge, Brücken, Stützen)
-- Material und AMS: PLA, PETG, ASA im Vergleich, Filamentwechsel
+- Material und AMS: PLA, PETG, ASA und TPU for AMS im Vergleich, Shore-Härte, Filamentwechsel
 - Bambu Studio: Werkzeugleiste, wichtigste Einstellungen, Druck starten per MicroSD oder Netzwerk
 - Druck beobachten und abbrechen, Nachbearbeitung, Wiegen und Bezahlen, Mehrfarbendrucke
 - Infos für Betreuer: Düse, AMS, typische Fehler, Wartungsintervalle
