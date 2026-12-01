@@ -52,7 +52,7 @@
 		\item Nicht während des Drucks in den Bauraum greifen. Druckkopf, Druckbett und Achsen bewegen sich schnell.
 		\item Druck abbrechen bei ungewöhnlichen Geräuschen, starkem Geruch, gelöstem Druckobjekt, Filamentklumpen an der Düse oder sonstigen offensichtlichen Problemen.
 		\item Drucker nur bei Rauch, Brandgeruch oder Funkenbildung ausschalten oder Netzstecker ziehen. Sonst eingeschaltet lassen, damit der Lüfter die heiße Düse kühlt. Der Ein-/Ausschalter befindet sich hinten rechts am Gehäuse.
-		\item Keine Spachtel, Messer, Schaber oder spitzen Gegenstände zum Lösen von Druckteilen verwenden. Die PEI-Druckplatte darf nicht verkratzt werden.
+		\item Keine Spachtel, Messer, Schaber oder spitzen Gegenstände zum Lösen von Druckteilen verwenden. Die Beschichtung der Druckplatte darf nicht verkratzt werden.
 		\item Druckkopf und Achsen nicht von Hand bewegen. Die Druckplatte darf nach dem Druck herausgenommen werden.
 		\item Filament wechseln und das AMS bestücken darf, wer eingewiesen ist, aber nur nach Absprache mit einem Betreuer. Wartung nur durch Betreuer.
 		\item \textbf{Wiegen und Bezahlen nicht vergessen.}
@@ -114,29 +114,51 @@
 	\end{center}
 	
 	\section{Vorbereitung am Drucker}
-
+	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.8\textwidth]{bilder/drucker-regal.jpg}
 		\caption{Die Drucker im FabLab, jeweils mit AMS obendrauf: links und rechts X1 Carbon, in der Mitte P1S.\\
 		{\footnotesize Foto: Michael Geiger / FAU FabLab, \href{https://creativecommons.org/licenses/by-sa/3.0/}{CC BY-SA 3.0}}}
 	\end{figure}
-
+	
 	\subsection{Druckplatte}
 	
+	Standard ist ab sofort die \textbf{Bambu Cool Plate SuperTack}. Ihre glatte, matte Beschichtung hält PLA und PETG schon bei niedriger Betttemperatur sicher fest, ganz ohne Kleber. Für ASA und TPU gibt es die \textit{Textured PEI Plate}.
+	
+	\begin{center}
+		\small
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabularx}{\textwidth}{|l|X|X|}
+			\hline
+			& \textbf{Cool Plate SuperTack} (Standard) & \textbf{Textured PEI Plate} \\ \hline
+			Material & PLA, PETG & ASA, TPU (auch PLA, PETG) \\ \hline
+			Nicht verwenden für & TPU (beschädigt die Platte), ASA, \textit{Bambu PLA Silk} (klebt zu stark) & -- \\ \hline
+			Reinigen & selten nötig; nur mit Spülmittel und Wasser, \textbf{kein Isopropanol, kein Aceton} & Spülmittel und Wasser, zwischendurch Isopropanol \\ \hline
+			Plattenwechsel & -- & nach Absprache mit einem Betreuer \\ \hline
+		\end{tabularx}
+	\end{center}
+	
+	\textbf{Plattentyp im Slicer:} In Bambu Studio muss \textbf{derselbe Plattentyp} eingestellt sein, der im Drucker liegt (Abb.~\ref{abb.Grafik1}, Nr.~1). Bambu Studio wählt danach die Betttemperatur. Ist die falsche Platte eingestellt, haftet das Teil nicht oder klebt so fest, dass Teil oder Beschichtung beim Lösen beschädigt werden.
+	
+	\textbf{Allgemein:}
 	\begin{itemize}
-		\item Druckplatte muss sauber und korrekt eingesetzt sein.
-		\item Plattentyp prüfen (z.\,B. \textit{Textured PEI Plate}). In Bambu Studio muss derselbe Plattentyp eingestellt sein, sonst stimmen Betttemperatur und Haftung nicht.
+		\item Druckplatte muss sauber und korrekt eingesetzt sein, Beschriftung nach vorne.
 		\item Druckplatte nur am Rand anfassen. Fingerabdrücke verschlechtern die Haftung.
-		\item Bei Staub, Fett oder schlechter Haftung Druckplatte reinigen:
-		\begin{itemize}
-			\item gründlich: mit Spülmittel und warmem Wasser abwaschen und gut abtrocknen,
-			\item zwischendurch: mit Isopropanol und einem fusselfreien Tuch abwischen.
-		\end{itemize}
-		Keine Scheuermittel oder kratzenden Schwämme verwenden.
-		\item Druckobjekte erst nach ausreichender Abkühlung entfernen.
-		\item Druckobjekte nur durch Biegen der flexiblen Druckplatte lösen. Die PEI-Beschichtung nicht verkratzen.
+		\item Druckobjekte erst nach ausreichender Abkühlung entfernen, nur durch Biegen der flexiblen Druckplatte. Keine Scheuermittel, kratzenden Schwämme oder Werkzeuge.
 	\end{itemize}
+	
+	\textbf{Pflege der Cool Plate SuperTack:}
+	\begin{itemize}
+		\item Die Beschichtung ist weich. Nicht mit Fingernägeln, Spachteln oder Kanten kratzen.
+		\item Sie muss nur selten gereinigt werden. Bei starkem Schmutz mit Spülmittel und warmem Wasser abwaschen und gut abtrocknen.
+		\item \textbf{Kein Isopropanol, kein Aceton und keine anderen Lösungsmittel}, sie greifen die Beschichtung an.
+		\item Klebt ein Teil zu fest: Platte wieder einsetzen, das Druckbett am Display auf ca.\ 50\,\textcelsius{} heizen und dann erneut biegen.
+		\item Stützmaterial \textit{Support for PLA/PETG} kann die Beschichtung beschädigen. Nur mit \textit{Raft} drucken, vorher Betreuer fragen.
+		\item Wo die Düse vor dem Leveln abgewischt wird, nutzt sich die Beschichtung mit der Zeit ab. Das ist normal.
+	\end{itemize}
+	
+	\textbf{Pflege der Textured PEI Plate:} gründlich mit Spülmittel und warmem Wasser abwaschen und gut abtrocknen, zwischendurch mit Isopropanol und einem fusselfreien Tuch abwischen.
 	
 	\newpage
 	\subsection{Material und AMS}
@@ -161,7 +183,7 @@
 	
 	\textbf{Im Zweifel PLA nehmen.} PETG, ASA oder TPU nur, wenn das Teil es wirklich braucht.
 	
-	\textbf{TPU im AMS:} Ins AMS darf nur \textit{TPU for AMS} von Bambu Lab (Shore-Härte 68D). Weicheres TPU, z.\,B. \textit{TPU 95A}, verklemmt sich im AMS und wird nur nach Absprache mit einem Betreuer gedruckt, ohne AMS. In Bambu Studio das Filamentprofil \textit{Bambu TPU for AMS} wählen.
+	\textbf{TPU im AMS:} Ins AMS darf nur \textit{TPU for AMS} von Bambu Lab (Shore-Härte 68D). Weicheres TPU, z.\,B. \textit{TPU 95A}, verklemmt sich im AMS und wird nur nach Absprache mit einem Betreuer gedruckt, ohne AMS. In Bambu Studio das Filamentprofil \textit{Bambu TPU for AMS} wählen. TPU nur auf der \textit{Textured PEI Plate} drucken, \textbf{nie auf der Cool Plate SuperTack}.
 	
 	{\small \textbf{Shore-Härte:} Sie gibt an, wie hart ein Kunststoff ist, je höher die Zahl, desto härter. Shore~A gilt für weiche Stoffe, Shore~D für harte. Beide Skalen überschneiden sich: 95A entspricht etwa 45D. \textit{TPU for AMS} (68D) ist deutlich härter als \textit{TPU 95A}: Es gibt etwas nach, ist aber kein Gummi.}
 	
@@ -187,6 +209,7 @@
 	ASA ist wärme- und witterungsbeständiger als PLA. Beim Drucken entstehen aber Dämpfe (u.\,a. Styrol). Deshalb gilt:
 	
 	\begin{itemize}
+		\item Auf der \textit{Textured PEI Plate} drucken, nicht auf der Cool Plate SuperTack. Plattentyp in Bambu Studio entsprechend einstellen.
 		\item In Bambu Studio ein passendes ASA-Filamentprofil wählen (z.\,B. \textit{Bambu ASA}). Düsen- und Betttemperatur werden damit richtig eingestellt.
 		\item Tür und Deckel während des gesamten Drucks geschlossen halten. Der warme Bauraum verhindert Verzug und Risse, der Aktivkohlefilter nimmt die Dämpfe auf.
 		\item Nach Druckende den Bauraum noch einige Minuten geschlossen lassen, damit der Filter die restlichen Dämpfe aufnimmt.
@@ -221,7 +244,7 @@
 		\item STL-, STEP- oder 3MF-Datei per Drag-and-Drop in Bambu Studio öffnen.
 		\item Objekt passend platzieren, drehen oder skalieren.
 		\item Richtigen Drucker auswählen: \textbf{Bambu Lab P1S} oder \textbf{Bambu Lab X1 Carbon}.
-		\item Plattentyp (\textit{Bed type}) passend zur eingelegten Druckplatte wählen.
+		\item Plattentyp (\textit{Bed type}) passend zur eingelegten Druckplatte wählen, in der Regel \textbf{Cool Plate SuperTack}.
 		\item Material passend zum eingelegten Filament auswählen (in der Regel PLA).
 		\item Geeignete Qualitätsstufe wählen, empfohlen:
 		\begin{itemize}
@@ -314,7 +337,7 @@
 	\subsection{Druck abbrechen}
 	
 	Wenn ein Druck fehlschlägt, abbrechen: am Display des Druckers oder in Bambu Studio im Reiter \textit{Device}. Danach warten, bis Druckkopf und Druckplatte stillstehen. Filamentreste erst entfernen, wenn keine Teile mehr in Bewegung sind.
-
+	
 	\begin{figure}[H]
 		\centering
 		\includegraphics[width=0.6\textwidth]{bilder/display-x1c.jpg}
@@ -372,6 +395,7 @@
 	
 	\begin{itemize}
 		\item Fehlermeldungen am Display beachten.
+		\item Der X1 Carbon erkennt die Cool Plate SuperTack nicht immer sicher. Meldet er die Platte als nicht erkannt, die Erkennung der Plattenposition ausschalten: \textit{Controls} \ra{} \textit{Print Options} \ra{} \textit{Enable the detection of build plate position}.
 		\item Automatische Erkennung ersetzt keine Sichtkontrolle.
 		\item Erste Schicht auch beim X1 Carbon beobachten.
 	\end{itemize}
