@@ -1,0 +1,44 @@
+% =====================================================================
+%  Shore-Härte: weiche Stoffe auf Shore A, harte auf Shore D.
+%  Die Skalen überschneiden sich, 95A entspricht etwa 45D.
+%  Achse: Shore A 0..95 -> x = 0..90 mm, Shore D 45..100 -> x = 90..140 mm.
+%  Beispielwerte sind übliche Richtwerte (ca.).
+% =====================================================================
+\begin{tikzpicture}[x=1mm, y=1mm, font=\scriptsize,
+    bsp/.style={anchor=south, align=center, inner sep=1pt},
+    tpu/.style={bsp, font=\scriptsize\bfseries, text=fablab},
+  ]
+  \pgfmathdeclarefunction{shA}{1}{\pgfmathparse{#1*90/95}}
+  \pgfmathdeclarefunction{shD}{1}{\pgfmathparse{90+(#1-45)*50/55}}
+
+  % Balken weich -> hart
+  \shade[left color=black!5, right color=black!60, rounded corners=1mm] (0,0) rectangle (140,4);
+  \node[anchor=east] at (-1,2) {weich};
+  \node[anchor=west] at (141,2) {hart};
+
+  % Skalen unter dem Balken
+  \foreach \a in {20,40,60,80} {
+    \draw[black!60] ({shA(\a)},0) -- ++(0,-1.2) node[below, black!70] {\a A};}
+  \foreach \d in {60,80,100} {
+    \draw[black!60] ({shD(\d)},0) -- ++(0,-1.2) node[below, black!70] {\d D};}
+  \draw[black!80, line width=0.6pt] (90,-1.5) -- (90,4.5);
+  \node[below, align=center, black!80] at (90,-1.2) {95A\\[-0.5ex]$\approx$\,45D};
+  \node[anchor=north west, black!60, font=\tiny] at (0,-6.5) {Shore A (weiche Stoffe)};
+  \node[anchor=north east, black!60, font=\tiny] at (140,-6.5) {Shore D (harte Stoffe)};
+
+  % Alltagsbeispiele über dem Balken
+  \foreach \x/\h/\t in {{shA(40)}/6/{Radiergummi\\ca.\ 40A},
+                        {shA(70)}/6/{Autoreifen\\ca.\ 70A},
+                        {shD(75)}/6/{Bauarbeiterhelm\\ca.\ 75D}} {
+    \draw[black!50] ({\x},4) -- ({\x},\h);
+    \node[bsp] at ({\x},\h) {\t};}
+
+  % Die beiden TPU-Sorten hervorgehoben, darüber Einkaufswagenrolle
+  \draw[fablab, line width=0.8pt] (90,4) -- (90,6);
+  \node[tpu] (t95) at (90,6) {TPU 95A};
+  \node[bsp, black!70] at (90,10) {wie Rolle eines\\Einkaufswagens};
+  \draw[fablab, line width=0.8pt] ({shD(68)},4) -- ({shD(68)},17);
+  \node[tpu] at ({shD(68)},17) {TPU for AMS\\68D};
+  \fill[fablab] (90,2) circle (1);
+  \fill[fablab] ({shD(68)},2) circle (1);
+\end{tikzpicture}
